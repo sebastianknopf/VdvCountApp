@@ -77,6 +77,7 @@ public class TripClosingViewModel extends ViewModel {
                     String[] countedDoorIds = Status.getStringArray(Status.CURRENT_COUNTED_DOOR_IDS, new String[] {});
 
                     Status.setString(Status.LAST_VEHICLE_ID, countedTrip.getVehicleId());
+                    Status.setInt(Status.LAST_VEHICLE_NUM_DOORS, countedTrip.getVehicleNumDoors());
                     Status.setStringArray(Status.LAST_COUNTED_DOOR_IDS, countedDoorIds);
                     Status.setString(Status.LAST_COUNTING_TYPE, countingType);
                     Status.setBoolean(Status.STAY_IN_VEHICLE, true);
@@ -99,6 +100,7 @@ public class TripClosingViewModel extends ViewModel {
             Status.setInt(Status.CURRENT_TRIP_ID, -1);
             Status.setInt(Status.CURRENT_START_STOP_SEQUENCE, -1);
             Status.setString(Status.CURRENT_VEHICLE_ID, "");
+            Status.setInt(Status.CURRENT_VEHICLE_NUM_DOORS, -1);
             Status.setString(Status.CURRENT_COUNTING_TYPE, null);
         };
 

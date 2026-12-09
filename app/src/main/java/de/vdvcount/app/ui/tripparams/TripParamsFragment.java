@@ -231,6 +231,10 @@ public class TripParamsFragment extends Fragment {
                     Optional<Vehicle> vehicle = this.vehicleListAdapter.getVehicles().stream().filter(v -> v.getName().equals(vehicleId)).findFirst();
                     if (vehicle.isPresent()) {
                         this.currentVehicleId = vehicleId;
+                        int lastVehicleNumDoors = Status.getInt(Status.LAST_VEHICLE_NUM_DOORS, -1);
+                        this.currentVehicleNumDoors = lastVehicleNumDoors >= 0
+                                ? lastVehicleNumDoors
+                                : vehicle.get().getNumDoors();
 
                         // TextWatcher of edtVehicle needs to be removed temporary as it resets the
                         // internal field currentVehicleId which is then used to validate the input fields.
@@ -240,7 +244,7 @@ public class TripParamsFragment extends Fragment {
                         this.dataBinding.edtVehicle.addTextChangedListener(this.vehicleIdTextWatcher);
 
                         String[] selectedDoorIds = Status.getStringArray(Status.LAST_COUNTED_DOOR_IDS, new String[] {});
-                        this.createDoorList(vehicle.get(), selectedDoorIds);
+                        this.createDoorList(selectedDoorIds, this.currentVehicleNumDoors);
 
                         // disable edtVehicle and lstDoors; the user is not allowed to change them, if they're set before
                         // disabling the list entries is done by using the adapter...
@@ -276,8 +280,12 @@ public class TripParamsFragment extends Fragment {
     }
 
     private void createDoorList(Vehicle vehicle, String[] selectedDoorIds) {
+        this.createDoorList(selectedDoorIds, vehicle.getNumDoors());
+    }
+
+    private void createDoorList(String[] selectedDoorIds, int numDoors) {
         List<String> doorList = new ArrayList<>();
-        for (int d = 1; d <= vehicle.getNumDoors(); d++) {
+        for (int d = 1; d <= numDoors; d++) {
             doorList.add(String.valueOf(d));
         }
         this.doorListAdapter.setDoorList(doorList);
