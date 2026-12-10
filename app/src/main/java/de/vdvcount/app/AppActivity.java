@@ -136,6 +136,7 @@ public class AppActivity extends AppCompatActivity {
                 Status.setInt(Status.CURRENT_VEHICLE_NUM_DOORS, -1);
                 Status.setStringArray(Status.CURRENT_COUNTED_DOOR_IDS, new String[] {});
                 Status.setString(Status.CURRENT_COUNTING_TYPE, null);
+                Status.setInt(Status.LAST_VEHICLE_NUM_DOORS, -1);
 
                 this.finish();
             }

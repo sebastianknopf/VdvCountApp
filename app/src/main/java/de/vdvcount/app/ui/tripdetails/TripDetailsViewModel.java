@@ -76,6 +76,7 @@ public class TripDetailsViewModel extends ViewModel {
             Status.setInt(Status.CURRENT_TRIP_ID, -1);
             Status.setInt(Status.CURRENT_START_STOP_SEQUENCE, -1);
             Status.setString(Status.CURRENT_VEHICLE_ID, "");
+            Status.setInt(Status.CURRENT_VEHICLE_NUM_DOORS, -1);
             Status.setString(Status.CURRENT_COUNTING_TYPE, null);
         };
 
@@ -136,6 +137,7 @@ public class TripDetailsViewModel extends ViewModel {
             RemoteRepository remoteRepository = RemoteRepository.getInstance();
             if (remoteRepository.postResults(lastCountedTrip)) {
                 filesystemRepository.closeCountedTrip();
+                vehicleNumDoors = lastCountedTrip.getVehicleNumDoors();
 
                 // update status variables
                 // set CURRENT_TRIP_ID in order to keep track of which
@@ -144,6 +146,7 @@ public class TripDetailsViewModel extends ViewModel {
                 Status.setInt(Status.CURRENT_TRIP_ID, lastCountedTrip.getNextTripId());
 
                 Status.setString(Status.LAST_VEHICLE_ID, vehicleId);
+                Status.setInt(Status.LAST_VEHICLE_NUM_DOORS, vehicleNumDoors);
                 Status.setStringArray(Status.LAST_COUNTED_DOOR_IDS, countedDoorIds);
                 Status.setString(Status.LAST_COUNTING_TYPE, countingType);
                 Status.setBoolean(Status.STAY_IN_VEHICLE, true);
@@ -313,6 +316,7 @@ public class TripDetailsViewModel extends ViewModel {
                 Status.setBoolean(Status.STAY_IN_VEHICLE, false);
                 Status.setString(Status.LAST_PCE, null);
                 Status.setString(Status.LAST_VEHICLE_ID, null);
+                Status.setInt(Status.LAST_VEHICLE_NUM_DOORS, -1);
                 Status.setStringArray(Status.LAST_COUNTED_DOOR_IDS, new String[] {});
                 Status.setString(Status.LAST_COUNTING_TYPE, null);
             }

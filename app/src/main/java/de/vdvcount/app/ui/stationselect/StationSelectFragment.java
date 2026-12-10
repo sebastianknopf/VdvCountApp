@@ -156,6 +156,7 @@ public class StationSelectFragment extends Fragment {
                 Status.setBoolean(Status.STAY_IN_VEHICLE, false);
                 Status.setString(Status.LAST_PCE, null);
                 Status.setString(Status.LAST_VEHICLE_ID, null);
+                Status.setInt(Status.LAST_VEHICLE_NUM_DOORS, -1);
                 Status.setStringArray(Status.LAST_COUNTED_DOOR_IDS, new String[] {});
                 Status.setString(Status.LAST_COUNTING_TYPE, null);
             }
